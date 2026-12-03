@@ -6,6 +6,26 @@
 <meta name="robots" content="noindex">
 <meta name="format-detection" content="telephone=no">
 <title>새기다 그룹 초대</title>
+<meta name="description" content="새기다 그룹 챌린지에 초대받았어요. 링크를 누르면 새기다 앱에서 초대장이 열려요.">
+<!-- 링크 미리보기(3.0 다2 N-10). 미리보기를 만드는 쪽은 스크립트를 돌리지 않으므로 값은 한국어 하나로 고정한다.
+     앱에서 공유한 초대는 앱이 단 미리보기(그룹 이름 · 초대장 그림)가 먼저 쓰이고, 이 값은 링크만 붙여 넣었을 때 쓰인다. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="새기다">
+<meta property="og:title" content="함께 쓰는 초대 · 새기다">
+<meta property="og:description" content="새기다 그룹 챌린지에 초대받았어요. 링크를 누르면 새기다 앱에서 초대장이 열려요.">
+<meta property="og:url" content="https://leetaek.github.io/carve/join/">
+<meta property="og:image" content="https://leetaek.github.io/carve/join/invite-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="새기다 초대장 — 우표와 소인이 찍힌 엽서">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --paper: #f7f3ea;
@@ -32,7 +52,7 @@
   body {
     background: var(--paper);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", "PingFang TC", "Noto Sans KR", sans-serif;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -80,6 +100,7 @@
   }
   .button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .note { font-size: 13px; line-height: 1.6; color: var(--secondary); margin: 20px 0 0; word-break: keep-all; }
+  .note + .note { margin-top: 8px; }
   .toast { min-height: 20px; font-size: 13px; color: var(--accent); margin: 8px 0 0; }
   [hidden] { display: none !important; }
 </style>
@@ -100,11 +121,16 @@
   </div>
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
-  <p class="note" data-t="note">앱을 처음 설치했다면 코드를 복사한 뒤 앱에서 나의 서재 › 챌린지 › 코드로 참여를 열고 붙여 넣어 주세요. 새기다는 iPad 앱이에요.</p>
+  <p class="note" id="install">앱을 처음 설치했다면 코드를 복사한 뒤 앱에서 챌린지 탭 › 코드로 참여를 열고 붙여 넣어 주세요.</p>
+  <p class="note" id="device">새기다는 iPad · iPhone 앱이에요. 필사는 iPad에서 하고, iPhone에서는 진행판과 함께 쓴 필기를 볼 수 있어요.</p>
 </main>
 <script>
 (function () {
   "use strict";
+  // 화면 낱말(챌린지 · 나의 서재 · 코드로 참여 · 앱 이름)은 앱 카탈로그(develop — CarveApp · CarveFeature · ChallengeFeature
+  // Localizable.xcstrings)의 그 언어 값과 같게 둔다. 문장은 3.0 원어민 검토(R)에 함께 넣는다.
+  // installPhone · installPad · installOther: 처음 설치 뒤 코드로 참여하는 길 — iPhone 은 탭 루트, iPad 는 서재.
+  // devicePhone · devicePad: 기기 안내 — iPhone 은 보기 위주 · 쓰기는 iPad(앱의 초대장 안내 두 줄과 같은 뜻).
   var texts = {
     ko: {
       brand: "새기다",
@@ -114,7 +140,11 @@
       open: "앱에서 열기",
       copy: "코드 복사",
       store: "App Store에서 설치",
-      note: "앱을 처음 설치했다면 코드를 복사한 뒤 앱에서 나의 서재 › 챌린지 › 코드로 참여를 열고 붙여 넣어 주세요. 새기다는 iPad 앱이에요.",
+      installPhone: "앱을 처음 설치했다면 코드를 복사한 뒤 앱에서 챌린지 탭 › 코드로 참여를 열고 붙여 넣어 주세요.",
+      installPad: "앱을 처음 설치했다면 코드를 복사한 뒤 앱에서 나의 서재 › 챌린지 › 코드로 참여를 열고 붙여 넣어 주세요.",
+      installOther: "앱을 처음 설치했다면 코드를 복사한 뒤 붙여 넣어 주세요. iPhone은 챌린지 탭 › 코드로 참여, iPad는 나의 서재 › 챌린지 › 코드로 참여에서 열어요.",
+      devicePhone: "iPad가 없어도 진행판과 함께 쓴 필기를 볼 수 있어요. 쓰기는 iPad에서 해요.",
+      devicePad: "새기다는 iPad · iPhone 앱이에요. 필사는 iPad에서 하고, iPhone에서는 진행판과 함께 쓴 필기를 볼 수 있어요.",
       copied: "코드를 복사했어요.",
       copyFailed: "복사하지 못했어요. 코드를 길게 눌러 복사해 주세요.",
       missing: "링크에 초대 코드가 없어요. 초대한 사람에게 코드를 다시 받아 주세요.",
@@ -124,24 +154,148 @@
       brand: "Carve",
       title: "You're invited to a group challenge",
       lead: "Join the group in the Carve app with the invite code below.",
-      codeLabel: "Invite code",
+      codeLabel: "Invite Code",
       open: "Open in App",
       copy: "Copy Code",
       store: "Get it on the App Store",
-      note: "If you just installed the app, copy the code, then open My Library › Challenges › Join with Code in the app and paste it. Carve is an iPad app.",
+      installPhone: "If you just installed the app, copy the code, then open the Challenges tab › Join with Code in the app and paste it.",
+      installPad: "If you just installed the app, copy the code, then open My Library › Challenges › Join with Code in the app and paste it.",
+      installOther: "If you just installed the app, copy the code and paste it in the app: on iPhone, Challenges tab › Join with Code; on iPad, My Library › Challenges › Join with Code.",
+      devicePhone: "Even without an iPad, you can see the group progress and the group's handwriting. Writing happens on iPad.",
+      devicePad: "Carve is an app for iPad and iPhone. You write on iPad, and on iPhone you can see the group progress and the group's handwriting.",
       copied: "Code copied.",
       copyFailed: "Couldn't copy. Press and hold the code to copy it.",
       missing: "This link has no invite code. Ask the person who invited you for the code.",
       docTitle: "Carve Group Invite"
+    },
+    ja: {
+      brand: "刻む",
+      title: "グループチャレンジに招待されました",
+      lead: "刻むアプリで、下の招待コードを使ってグループに参加できます。",
+      codeLabel: "招待コード",
+      open: "アプリで開く",
+      copy: "コードをコピー",
+      store: "App Storeでインストール",
+      installPhone: "アプリを初めてインストールした場合は、コードをコピーしてから、アプリのチャレンジタブ › コードで参加を開いて貼り付けてください。",
+      installPad: "アプリを初めてインストールした場合は、コードをコピーしてから、アプリのマイライブラリ › チャレンジ › コードで参加を開いて貼り付けてください。",
+      installOther: "アプリを初めてインストールした場合は、コードをコピーしてアプリに貼り付けてください。iPhoneはチャレンジタブ › コードで参加、iPadはマイライブラリ › チャレンジ › コードで参加から開きます。",
+      devicePhone: "iPadがなくても、グループの進捗とみんなの手書きを見られます。書くのはiPadで行います。",
+      devicePad: "刻むはiPad · iPhoneのアプリです。書くのはiPadで、iPhoneではグループの進捗とみんなの手書きを見られます。",
+      copied: "コードをコピーしました。",
+      copyFailed: "コピーできませんでした。コードを長押ししてコピーしてください。",
+      missing: "このリンクには招待コードがありません。招待した人にコードをもう一度もらってください。",
+      docTitle: "刻む グループ招待"
+    },
+    "zh-Hans": {
+      brand: "铭刻",
+      title: "你受邀加入小组挑战",
+      lead: "在铭刻 App 中输入下方的邀请码即可加入小组。",
+      codeLabel: "邀请码",
+      open: "在 App 中打开",
+      copy: "复制邀请码",
+      store: "在 App Store 安装",
+      installPhone: "如果你刚安装 App，请复制邀请码，然后在 App 中打开“挑战”标签 › 用邀请码加入并粘贴。",
+      installPad: "如果你刚安装 App，请复制邀请码，然后在 App 中打开我的书房 › 挑战 › 用邀请码加入并粘贴。",
+      installOther: "如果你刚安装 App，请复制邀请码并粘贴到 App 中：iPhone 在“挑战”标签 › 用邀请码加入，iPad 在我的书房 › 挑战 › 用邀请码加入。",
+      devicePhone: "即使没有 iPad，也可以查看小组进度和大家的笔迹。抄写需在 iPad 上进行。",
+      devicePad: "铭刻是 iPad · iPhone App。在 iPad 上抄写，在 iPhone 上可以查看小组进度和大家的笔迹。",
+      copied: "已复制邀请码。",
+      copyFailed: "无法复制。请长按邀请码进行复制。",
+      missing: "此链接中没有邀请码。请向邀请你的人重新索取邀请码。",
+      docTitle: "铭刻 小组邀请"
+    },
+    "zh-Hant": {
+      brand: "銘刻",
+      title: "你受邀加入小組挑戰",
+      lead: "在銘刻 App 中輸入下方的邀請碼即可加入小組。",
+      codeLabel: "邀請碼",
+      open: "在 App 中打開",
+      copy: "拷貝邀請碼",
+      store: "在 App Store 安裝",
+      installPhone: "如果你剛安裝 App，請拷貝邀請碼，然後在 App 中打開「挑戰」標籤 › 用邀請碼加入並貼上。",
+      installPad: "如果你剛安裝 App，請拷貝邀請碼，然後在 App 中打開我的書房 › 挑戰 › 用邀請碼加入並貼上。",
+      installOther: "如果你剛安裝 App，請拷貝邀請碼並貼到 App 中：iPhone 在「挑戰」標籤 › 用邀請碼加入，iPad 在我的書房 › 挑戰 › 用邀請碼加入。",
+      devicePhone: "即使沒有 iPad，也可以查看小組進度和大家的筆跡。抄寫需在 iPad 上進行。",
+      devicePad: "銘刻是 iPad · iPhone App。在 iPad 上抄寫，在 iPhone 上可以查看小組進度和大家的筆跡。",
+      copied: "已拷貝邀請碼。",
+      copyFailed: "無法拷貝。請按住邀請碼進行拷貝。",
+      missing: "此連結中沒有邀請碼。請向邀請你的人重新索取邀請碼。",
+      docTitle: "銘刻 小組邀請"
+    },
+    es: {
+      brand: "Grabar",
+      title: "Te invitaron a un reto de grupo",
+      lead: "Únete al grupo en la app Grabar con el código de invitación de abajo.",
+      codeLabel: "Código de invitación",
+      open: "Abrir en la app",
+      copy: "Copiar código",
+      store: "Instalar desde App Store",
+      installPhone: "Si acabas de instalar la app, copia el código y luego abre la pestaña Retos › Unirse con código en la app y pégalo.",
+      installPad: "Si acabas de instalar la app, copia el código y luego abre Mi biblioteca › Retos › Unirse con código en la app y pégalo.",
+      installOther: "Si acabas de instalar la app, copia el código y pégalo en la app: en el iPhone, pestaña Retos › Unirse con código; en el iPad, Mi biblioteca › Retos › Unirse con código.",
+      devicePhone: "Aunque no tengas iPad, puedes ver el progreso del grupo y la escritura del grupo. La escritura se hace en el iPad.",
+      devicePad: "Grabar es una app para iPad y iPhone. Escribes en el iPad, y en el iPhone puedes ver el progreso del grupo y la escritura del grupo.",
+      copied: "Código copiado.",
+      copyFailed: "No se pudo copiar. Mantén pulsado el código para copiarlo.",
+      missing: "Este enlace no tiene código de invitación. Pide el código a quien te invitó.",
+      docTitle: "Invitación de grupo de Grabar"
+    },
+    "pt-BR": {
+      brand: "Gravar",
+      title: "Você foi convidado para um desafio em grupo",
+      lead: "Entre no grupo no app Gravar com o código de convite abaixo.",
+      codeLabel: "Código de convite",
+      open: "Abrir no app",
+      copy: "Copiar código",
+      store: "Instalar pela App Store",
+      installPhone: "Se você acabou de instalar o app, copie o código e abra a aba Desafios › Entrar com código no app e cole.",
+      installPad: "Se você acabou de instalar o app, copie o código e abra Minha biblioteca › Desafios › Entrar com código no app e cole.",
+      installOther: "Se você acabou de instalar o app, copie o código e cole no app: no iPhone, aba Desafios › Entrar com código; no iPad, Minha biblioteca › Desafios › Entrar com código.",
+      devicePhone: "Mesmo sem iPad, você pode ver o progresso do grupo e a escrita do grupo. A escrita é feita no iPad.",
+      devicePad: "Gravar é um app para iPad e iPhone. Você escreve no iPad e, no iPhone, pode ver o progresso do grupo e a escrita do grupo.",
+      copied: "Código copiado.",
+      copyFailed: "Não foi possível copiar. Toque e segure o código para copiá-lo.",
+      missing: "Este link não tem código de convite. Peça o código a quem convidou você.",
+      docTitle: "Convite de grupo do Gravar"
     }
   };
-  var lang = (navigator.language || "ko").toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
+
+  // 브라우저가 고른 언어 순서대로 일곱 언어 가운데 처음 맞는 것. 없으면 영어.
+  function pickLanguage() {
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "ko"];
+    for (var i = 0; i < list.length; i += 1) {
+      var tag = String(list[i] || "").toLowerCase();
+      if (tag.indexOf("ko") === 0) { return "ko"; }
+      if (tag.indexOf("ja") === 0) { return "ja"; }
+      if (tag.indexOf("zh") === 0) {
+        return /hant|-tw|-hk|-mo/.test(tag) ? "zh-Hant" : "zh-Hans";
+      }
+      if (tag.indexOf("es") === 0) { return "es"; }
+      if (tag.indexOf("pt") === 0) { return "pt-BR"; }
+      if (tag.indexOf("en") === 0) { return "en"; }
+    }
+    return "en";
+  }
+
+  // iPhone · iPad · 그 밖. iPadOS Safari 는 데스크톱 사이트를 요청해 Macintosh 로 보이므로 터치 점 수로 가른다.
+  function pickDevice() {
+    var agent = navigator.userAgent || "";
+    if (/iPhone|iPod/.test(agent)) { return "phone"; }
+    if (/iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) { return "pad"; }
+    return "other";
+  }
+
+  var lang = pickLanguage();
+  var device = pickDevice();
   var t = texts[lang];
   document.documentElement.lang = lang;
   document.title = t.docTitle;
   Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (element) {
     element.textContent = t[element.getAttribute("data-t")];
   });
+  document.getElementById("install").textContent =
+    device === "phone" ? t.installPhone : (device === "pad" ? t.installPad : t.installOther);
+  document.getElementById("device").textContent = device === "phone" ? t.devicePhone : t.devicePad;
 
   // 앱의 InviteCodeRule.normalize 와 같은 규칙 — Crockford base32 8자(O→0, I·L→1, U 없음).
   function normalize(input) {
