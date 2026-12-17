@@ -18,7 +18,7 @@ comments = false
 Lee Taekseong (the "developer") operates the iPhone and iPad Bible handwriting app Carve (새기다, the "app"). This policy explains what information the app processes, why, and how you can control it. The Korean version is the authoritative text; this is a translation.
 
 - First effective: July 7, 2022
-- Last updated: December ○, 2026
+- Last updated: December 17, 2026
 
 ## 1. Purposes of processing
 
@@ -126,4 +126,4 @@ Contact this address for any privacy questions, complaints, requests to exercise
 - First effective: July 7, 2022
 - October 15, 2026: updated the data collected by the Firebase and Google ad SDKs, purposes, retention and deletion, third-party services and your choices to match the current app.
 - November 20, 2026 (app 2.4): added in-app feedback (data collected, deletion one year after handling, iCloud storage, how to request deletion), group challenges, shared handwriting and shared books, and handwriting reports and takedowns. Moved this policy to this page.
-- December ○, 2026 (app 3.0): added iPhone support, storing and syncing writing time records, importing writing from a photo (on-device processing and camera permission), and syncing the widget verse list, Writing List and tip record, and Handoff. The ad removal purchase appears as "Use without ads" in app 3.0.
+- December 17, 2026 (app 3.0): added iPhone support, storing and syncing writing time records, importing writing from a photo (on-device processing and camera permission), and syncing the widget verse list, Writing List and tip record, and Handoff. The ad removal purchase appears as "Use without ads" in app 3.0.
