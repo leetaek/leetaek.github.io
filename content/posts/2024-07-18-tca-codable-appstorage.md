@@ -7,7 +7,7 @@ categories = ["iOS"]
 tistory = "https://leetaek.tistory.com/82"
 +++
 
-TCA에서 사용되는 [SharedState](http://Sharing%20state Learn techniques for sharing state throughout many parts of your application, and how to persist data to user defaults, the file system, and other external mediums.  Overview Sharing state is the process of letting many features have access to the same data so that when any feature makes a change to this data it is instantly visible to every other feature. Such sharing can be really handy, but also does not play nicely with value types, which are copied rather than shared. Because the Composable Architecture highly prefers modeling domains with value types rather than reference types, sharing state can be tricky.  This is why the library comes with a few tools for sharing state with many parts of your application. There are two main kinds of shared state in the library: explicitly passed state and persisted state. And there are 3 persistence strategies shipped with the library: in-memory, user defaults, and file storage. You can also implement your own persistence strategy if you want to use something other than user defaults or the file system, such as SQLite.)에 대한 내용입니다.
+TCA에서 사용되는 [SharedState](https://swiftpackageindex.com/pointfreeco/swift-composable-architecture/main/documentation/composablearchitecture/sharingstate)에 대한 내용입니다.
 
 여기서는 SharedState이 무엇인지 소개하는 내용 보다도 사용하면서 조금은 편하게 쓰고자 애쓴 흔적들을 **주절주절** 적습니다.
 
@@ -25,7 +25,7 @@ TCA 새로운 에피소드, 바로 Sharing State입니다~~~ 하는 내용이었
 
 SharedState는 ChildFeature로 상태를 굳이 하나하나 전달하지 않아도 되는, 왕편리함 그 자체였다.
 
-그 중에 자주 사용하게 되는 부분이 TCA에서 제공해주는 Persisted SharedStated의 [UserDefaults](https://pointfreeco.github.io/swift-composable-architecture/main/documentation/composablearchitecture/sharingstate/#User-defaults)였다.
+그 중에 자주 사용하게 되는 부분이 TCA에서 제공해주는 Persisted SharedStated의 [UserDefaults](https://swiftpackageindex.com/pointfreeco/swift-composable-architecture/main/documentation/composablearchitecture/sharingstate#User-defaults)였다.
 
 정말 편한데 UserDefaults의 단점은 **간단한 자료형**들만 사용 가능하다는 것이었다.
 
@@ -115,10 +115,7 @@ AppStorageKey를 Init해 사용하는 CodableAppStorage은 애초에 빌드가 �
 
 ### 참고
 
-[TCA ShardState Docs](https://pointfreeco.github.io/swift-composable-architecture/main/documentation/composablearchitecture/sharingstate/#Overview)
-
-[Documentation   pointfreeco.github.io](https://pointfreeco.github.io/swift-composable-architecture/main/documentation/composablearchitecture/sharingstate/#Overview)
+[TCA SharedState Docs](https://swiftpackageindex.com/pointfreeco/swift-composable-architecture/main/documentation/composablearchitecture/sharingstate#Overview)
 
 [TCA SharedState-beta Discussions](https://github.com/pointfreeco/swift-composable-architecture/discussions/2857#discussioncomment-9087925)
 
-[Shared state beta · pointfreeco swift-composable-architecture · Discussion #2857 Hello all, today we are beginning a very exciting beta for the Composable Architecture. It brings all new tools to the library for sharing state in your application and persisting data. To try out ... github.com](https://github.com/pointfreeco/swift-composable-architecture/discussions/2857#discussioncomment-9087925)
