@@ -26,7 +26,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "latest"
+          hugo-version: "0.172.3"   # 0.173 이 PaperMod 가 쓰는 옛 키(.Language.LanguageDirection 등)를 지워 빌드가 실패한다 — 테마를 올린 뒤 latest 로 되돌린다
           extended: true
 
       - name: Build
