@@ -1,5 +1,5 @@
 baseURL = "https://leetaek.github.io/"
-languageCode = "ko-kr"
+locale = "ko-kr"
 title = "iOS 개발 기록"
 theme = "PaperMod"
 hasCJKLanguage = true
